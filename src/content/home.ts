@@ -206,7 +206,7 @@ export const services = {
   },
 };
 
-/* ---------- How we work ---------- */
+/* ---------- How we work (home section removed 2026-11-25; label/title/intro reused by the /nosotros story) ---------- */
 export const process = {
   label: { es: "Cómo trabajamos", en: "How we work" },
   title: { es: "Entender primero lo cambia todo", en: "Understanding first changes everything" },
@@ -214,13 +214,6 @@ export const process = {
     es: "Cada negocio tiene desafíos distintos. Por eso, antes de proponer cualquier acción, analizamos tu contexto, detectamos oportunidades y definimos lo que de verdad necesitas para avanzar.",
     en: "Every business has different challenges. That's why, before proposing anything, we analyze your context, spot opportunities and define what you really need to move forward.",
   },
-  steps: [
-    { title: { es: "Entender", en: "Understand" }, desc: { es: "Diagnosticamos tu negocio, tu cliente y lo que hoy te frena.", en: "We diagnose your business, your customer and what holds you back today." } },
-    { title: { es: "Definir", en: "Define" }, desc: { es: "Trazamos la estrategia y ordenamos las prioridades.", en: "We map the strategy and set the priorities." } },
-    { title: { es: "Resolver", en: "Solve" }, desc: { es: "Ejecutamos con los especialistas que tu proyecto necesita.", en: "We execute with the specialists your project needs." } },
-    { title: { es: "Evolucionar", en: "Evolve" }, desc: { es: "Medimos, damos seguimiento y encontramos nuevas oportunidades de mejora.", en: "We measure, follow up and find new opportunities to improve." } },
-  ] as { title: L; desc: L }[],
-  goal: { es: "Meta", en: "Goal" },
 };
 
 /* ---------- Team ---------- */

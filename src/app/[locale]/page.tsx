@@ -6,7 +6,6 @@ import { Clients } from "@/components/home/Clients";
 import { Closing } from "@/components/home/Closing";
 import { Faq } from "@/components/home/Faq";
 import { Hero } from "@/components/home/Hero";
-import { Process } from "@/components/home/Process";
 import { Ribbon } from "@/components/home/Ribbon";
 import { Services } from "@/components/home/Services";
 import { Team } from "@/components/home/Team";
@@ -35,7 +34,6 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
       <Works />
       <Clients />
       <Services />
-      <Process />
       <Team />
       <Faq />
       <Closing />

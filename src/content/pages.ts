@@ -12,7 +12,6 @@ export const workPage = {
   title: works.title,
   pills: [works.items[2].pill, works.items[5].pill], // "Spoiler: funcionó", "Y hay más"
   intro: services.note,
-  listTitle: works.more, // "Y la lista sigue."
 };
 
 /* ---------- /proyectos/[slug] (case study) ---------- */

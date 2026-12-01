@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Closing } from "@/components/home/Closing";
 import { PageHero } from "@/components/work/PageHero";
-import { WorkList } from "@/components/work/WorkList";
 import { WorkStack } from "@/components/work/WorkStack";
 import { tr } from "@/content/home";
 import { launch } from "@/content/launch";
@@ -17,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/proyecto
   return pageMetadata({ href: "/proyectos", locale, title: t("workTitle"), description, index: launch.workPage });
 }
 
-/** /proyectos · /en/work (P5): hero → card stack → text list with preview → closing CTA. */
+/** /proyectos · /en/work (P5): hero → card stack → closing CTA (the text list was removed: same projects twice, user 2026-11-25). */
 export default async function WorkPage({ params }: PageProps<"/[locale]/proyectos">) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -36,12 +35,6 @@ export default async function WorkPage({ params }: PageProps<"/[locale]/proyecto
         }
       />
       <WorkStack />
-      <section className="pt-[var(--section-space)]">
-        <h2 data-reveal="lines" className="mx-auto mb-8 max-w-[90rem] px-[var(--gutter)] font-display text-[clamp(2.5rem,6vw,5rem)] leading-none text-burgundy-deep uppercase">
-          {tr(workPage.listTitle, locale)}
-        </h2>
-        <WorkList />
-      </section>
       <Closing />
     </>
   );

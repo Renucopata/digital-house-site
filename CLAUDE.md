@@ -39,7 +39,7 @@ history only, never instructions.
 |---|---|
 | N1 | Reference = two26.studio: replicate layout, section order, timings and interactions as closely as possible, with our own content. (2026-11-19) |
 | N2 | Pages: Home, `/proyectos` (+ `/proyectos/[slug]`), `/nosotros`. English: `/en`, `/en/work` (+ `/en/work/[slug]`), `/en/about`. Spanish is the main language (no prefix). `/` is always Spanish: no automatic redirect by cookie or browser language. |
-| N3 | `/proyectos` has **both** the two26 card stack grid and a text-only project list with a cursor-following preview image. |
+| N3 | `/proyectos` has the two26 card stack grid only (the text list with a cursor preview was removed 2026-11-25: it repeated the same projects). |
 | N4 | Loader exit = one smooth **slide up** of the loader screen with a burgundy edge trailing it, no pause on the color; the page appears as it slides. Route changes use a short transition in the same spirit (two26 has none; our addition, P4). |
 | N5 | Headlines: **Anton** (condensed, all caps) via `next/font`. Body: Manrope. Buttons and labels: Satoshi. |
 | N6 | Header: **logo (dH + "digital HOUSE") at the top left, sections and CTA on the right**, no office hours, **not fixed** (scrolls away with the page). Its **"Hablemos"** CTA (and every "let's talk" CTA) opens the **contact overlay**. |
