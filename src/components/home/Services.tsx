@@ -14,7 +14,7 @@ import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
  * The path is measured from the real icon positions, so it follows the layout at any width.
  * Reduced motion: no line, everything visible.
  */
-const icons: Record<ServiceIcon, React.ReactNode> = {
+export const serviceIcons: Record<ServiceIcon, React.ReactNode> = {
   strategy: (
     <>
       <circle cx="12" cy="12" r="8" />
@@ -143,7 +143,7 @@ export function Services() {
                 className={`grid size-[0.8em] place-items-center rounded-lg border-[3px] border-hot bg-salt text-burgundy-deep ${i % 2 ? "-rotate-6" : "rotate-[5deg]"}`}
               >
                 <svg viewBox="0 0 24 24" className="size-[62%]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  {icons[item.icon]}
+                  {serviceIcons[item.icon]}
                 </svg>
               </span>
               {/* on phones the second word starts a new line, as in the artifact */}

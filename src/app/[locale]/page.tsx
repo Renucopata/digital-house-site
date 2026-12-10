@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
-import { About } from "@/components/home/About";
-import { Clients } from "@/components/home/Clients";
 import { Closing } from "@/components/home/Closing";
 import { Faq } from "@/components/home/Faq";
-import { Hero } from "@/components/home/Hero";
-import { Ribbon } from "@/components/home/Ribbon";
-import { Services } from "@/components/home/Services";
-import { Team } from "@/components/home/Team";
-import { Works } from "@/components/home/Works";
 import { StructuredData } from "@/components/layout/StructuredData";
+import { Story } from "@/components/story/Story";
 import { hero, tr } from "@/content/home";
 import { pageMetadata } from "@/lib/seo";
 
@@ -21,20 +15,14 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return pageMetadata({ href: "/", locale, description });
 }
 
-/** Home: the artifact's content and order, laid out two26-style (motion layer in P4). */
+/** Home (V2): the story told with the scroll (src/components/story/Story.tsx), then FAQ and the closing CTA. */
 export default function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = use(params);
   setRequestLocale(locale);
   return (
     <>
       <StructuredData />
-      <Hero />
-      <Ribbon />
-      <About />
-      <Works />
-      <Clients />
-      <Services />
-      <Team />
+      <Story />
       <Faq />
       <Closing />
     </>

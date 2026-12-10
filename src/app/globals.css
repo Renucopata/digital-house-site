@@ -74,6 +74,8 @@
   --font-display: var(--font-anton), "Arial Narrow", Impact, sans-serif; /* headlines, all caps (N5) */
   --font-label: var(--font-satoshi), var(--font-manrope), ui-sans-serif, system-ui, sans-serif; /* buttons, labels */
   --font-accent: var(--font-playfair), Georgia, serif; /* rotating word only (Playfair Display italic) */
+  --font-serif: var(--font-bodoni), "Didot", Georgia, serif; /* V2 story words (upright + italic) */
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace; /* V2 story micro-labels */
 }
 
 @layer base {
@@ -152,6 +154,90 @@ body:has([data-case-study]) #site-footer {
   display: none;
 }
 
+/* ---------- V2 story (home) ----------
+   Without JS, and with reduced motion, the chapters are ordinary stacked sections. When the story
+   runs (<Story> sets data-live), the track gets its scroll length and the stage stays on screen
+   while the chapters, stacked on it, cross-fade (src/components/story/Story.tsx). */
+.story[data-live] .story-track {
+  height: calc((var(--story-total) + 1) * 100svh);
+}
+
+.story[data-live] .story-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.story[data-live] .story-ch {
+  position: absolute;
+  inset: 0;
+}
+
+.story:not([data-live]) .story-ch {
+  position: relative;
+  min-height: 100svh;
+  padding-block: 6rem;
+}
+
+/* pieces that share one spot on the stage (one word group replaces another) */
+.story[data-live] .story-stack {
+  display: grid;
+  place-items: center;
+}
+
+.story[data-live] .story-stack > * {
+  grid-area: 1 / 1;
+}
+
+.story:not([data-live]) .story-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.story:not([data-live]) .live-only {
+  display: none;
+}
+
+.story[data-live] .story-marker {
+  position: absolute;
+  left: 0;
+  height: 1px;
+  width: 1px;
+}
+
+.story-w {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* film grain over the stage (static SVG noise, no animation cost) */
+.story-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: -50%;
+  z-index: 30;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* light falling through a curtain (twist chapter) */
+.story-curtain {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7vw, color-mix(in srgb, var(--hot) 22%, transparent) 9vw, transparent 12vw),
+    radial-gradient(ellipse at 50% -10%, color-mix(in srgb, var(--ivory) 22%, transparent), transparent 60%);
+  filter: blur(18px);
+}
+
+@keyframes story-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media print {
   [data-reveal] {
     opacity: 1 !important;
@@ -168,4 +254,37 @@ body:has([data-case-study]) #site-footer {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* V2 story: anchors ("Servicios", "Equipo"…) sit where their chapter starts on the scroll track */
+.story-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.story[data-live] .story-marker {
+  top: calc(var(--at) * 100svh);
+}
+
+/* projects flying toward the camera: live = every card at the stage center, in 3D */
+.story[data-live] .story-cards {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.story[data-live] .story-card {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+}
+
+.story:not([data-live]) .story-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  padding-block: 2rem;
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Bodoni_Moda, Manrope, Montserrat } from "next/font/google";
+import { Anton, Bodoni_Moda, JetBrains_Mono, Manrope, Montserrat } from "next/font/google";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -23,7 +23,11 @@ const anton = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400
 
 // "digital HOUSE" lettering of the artifact: "digital" = Bodoni Moda, "HOUSE" = Montserrat Black
 // (also the walkers' signs).
-const bodoni = Bodoni_Moda({ variable: "--font-bodoni", subsets: ["latin"], weight: "400", display: "swap" });
+// V2 story: Bodoni Moda is also the story's serif (upright + italic, variable weight), like the reference's.
+const bodoni = Bodoni_Moda({ variable: "--font-bodoni", subsets: ["latin"], style: ["normal", "italic"], display: "swap" });
+
+// V2 story: small mono labels (chapter counter, "Desliza", "Mantén presionado").
+const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: "900", display: "swap" });
 
 // Body and menu: Manrope (variable 200–800).
@@ -70,7 +74,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const tA11y = await getTranslations("a11y");
 
   return (
-    <html lang={locale} className={`${anton.variable} ${bodoni.variable} ${montserrat.variable} ${manrope.variable} ${satoshi.variable} h-full`}>
+    <html lang={locale} className={`${anton.variable} ${bodoni.variable} ${mono.variable} ${montserrat.variable} ${manrope.variable} ${satoshi.variable} h-full`}>
       <head>
         {/* without JS the loader could never leave, so it is not shown at all */}
         <noscript>
